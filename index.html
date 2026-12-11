@@ -90,6 +90,9 @@ nav button.active{color:var(--accent);font-weight:600}
 #gKode{font:600 22px ui-monospace,Menlo,Consolas,monospace;text-align:center;letter-spacing:2px;text-transform:uppercase;margin:8px 0 12px}
 .wide{width:100%;margin-top:8px;min-height:46px;font-size:16px}
 #gMsg{margin-top:14px;text-align:center;min-height:20px}
+label.chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--text);font-size:13.5px;cursor:pointer}
+label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+#listMap svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px}
 </style>
 </head>
 <body>
@@ -134,14 +137,16 @@ nav button.active{color:var(--accent);font-weight:600}
     <textarea id="listIn" rows="5" placeholder="543602589120&#10;543602651306"></textarea>
     <div class="row">
       <button id="listGo" class="btn primary">Proses</button>
-      <button id="listSort" class="btn">Urutkan rute terdekat</button>
+      <button id="listSort" class="btn">🔄 Susun rute</button>
     </div>
+    <label class="chk"><input type="checkbox" id="listLoop" checked> Rute melingkar (kembali ke titik awal)</label>
     <div class="row">
       <a id="listRoute" class="btn disabled" target="_blank" rel="noopener" data-log="RUTE">🧭 Rute 4 titik berikutnya</a>
       <button id="listCopy" class="btn">Salin daftar</button>
       <button id="listClear" class="btn ghost">Kosongkan</button>
     </div>
     <div id="listSum"></div>
+    <div id="listMap"></div>
     <div id="listRes"></div>
   </section>
 
@@ -188,7 +193,7 @@ nav button.active{color:var(--accent);font-weight:600}
       <h3>Hapus data pelanggan</h3>
       <div class="row"><button id="btnDel" class="btn danger">Hapus data pelanggan dari HP ini</button></div>
     </div>
-    <p class="muted small" style="text-align:center"><b>GERCEP</b> · Geolokasi Rumah Pelanggan Cepat<br>Versi 0.4 · data terenkripsi & tersimpan hanya di perangkat ini</p>
+    <p class="muted small" style="text-align:center"><b>GERCEP</b> · Geolokasi Rumah Pelanggan Cepat<br>Versi 0.5 · data terenkripsi & tersimpan hanya di perangkat ini</p>
   </section>
 </main>
 
@@ -602,50 +607,112 @@ $('btnGps').addEventListener('click',async()=>{
 });
 
 /* ===== Tab DAFTAR ===== */
-{const L=ls.get('tikor_list',{ids:[],done:{}});S.listIds=L.ids||[];S.done=L.done||{}}
-const saveList=()=>ls.set('tikor_list',{ids:S.listIds,done:S.done});
+{const L=ls.get('tikor_list',{ids:[],done:{}});S.listIds=L.ids||[];S.done=L.done||{};S.rStart=L.start||null;S.rLoop=L.loop!==false}
+const saveList=()=>ls.set('tikor_list',{ids:S.listIds,done:S.done,start:S.rStart,loop:S.rLoop});
+$('listLoop').checked=S.rLoop;
+$('listLoop').addEventListener('change',()=>{S.rLoop=$('listLoop').checked;saveList();renderList()});
+const ptOf=i=>({la:S.lat[i]/1e6,lo:S.lng[i]/1e6});
+const routable=i=>i>=0&&S.lat[i]!==NONE&&!isOut(S.lat[i]/1e6,S.lng[i]/1e6);
+/* Susun urutan kunjungan: tetangga terdekat lalu diperbaiki 2-opt (menghilangkan jalur bersilangan / bolak-balik).
+   Titik awal (lokasi petugas) tetap di depan; bila melingkar, jarak kembali ke titik awal ikut dihitung. */
+function planRoute(pts,start,loop){
+  const N=start?[start,...pts]:pts.slice(),m=N.length;
+  if(m<3)return pts.map((_,i)=>i);
+  const cache=new Float64Array(m*m).fill(-1);
+  const D=(a,b)=>{const k=a*m+b;if(cache[k]<0)cache[k]=cache[b*m+a]=dist(N[a].la,N[a].lo,N[b].la,N[b].lo);return cache[k]};
+  const t=[0],used=new Uint8Array(m);used[0]=1;
+  for(let s=1;s<m;s++){const c=t[s-1];let b=-1,bd=Infinity;for(let j=0;j<m;j++)if(!used[j]){const d=D(c,j);if(d<bd){bd=d;b=j}}used[b]=1;t.push(b)}
+  const nx=k=>k+1<m?t[k+1]:(loop?t[0]:-1);
+  let imp=true,guard=0;
+  while(imp&&guard++<300){
+    imp=false;
+    for(let i=1;i<m-1;i++)for(let k=i+1;k<m;k++){
+      const a=t[i-1],b=t[i],c=t[k],e=nx(k);
+      const before=D(a,b)+(e>=0?D(c,e):0),after=D(a,c)+(e>=0?D(b,e):0);
+      if(after<before-1){for(let x=i,y=k;x<y;x++,y--){const q=t[x];t[x]=t[y];t[y]=q}imp=true}
+    }
+  }
+  return start?t.slice(1).map(j=>j-1):t;
+}
+function routeKm(seq,start,loop){
+  const P=start?[start,...seq]:seq;let d=0;
+  for(let i=1;i<P.length;i++)d+=dist(P[i-1].la,P[i-1].lo,P[i].la,P[i].lo);
+  if(loop&&P.length>1)d+=dist(P[P.length-1].la,P[P.length-1].lo,P[0].la,P[0].lo);
+  return d/1000;
+}
+function routeSvg(stops,start,loop){
+  const all=start?[start,...stops]:stops;if(all.length<2)return'';
+  const W=360,H=230,pad=18,la0=all.reduce((a,p)=>a+p.la,0)/all.length,cs=Math.cos(la0*Math.PI/180);
+  const X=p=>p.lo*cs,Y=p=>-p.la;
+  const xs=all.map(X),ys=all.map(Y),minX=Math.min(...xs),minY=Math.min(...ys);
+  const sc=Math.min((W-2*pad)/Math.max(Math.max(...xs)-minX,1e-6),(H-2*pad)/Math.max(Math.max(...ys)-minY,1e-6));
+  const px=p=>(pad+(X(p)-minX)*sc).toFixed(1),py=p=>(pad+(Y(p)-minY)*sc).toFixed(1);
+  const path=(loop?[...all,all[0]]:all).map(p=>`${px(p)},${py(p)}`).join(' ');
+  const showNum=stops.length<=40;
+  let g=`<polyline points="${path}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" opacity=".85"/>`;
+  stops.forEach((p,k)=>{
+    g+=`<circle cx="${px(p)}" cy="${py(p)}" r="${showNum?8:4}" fill="${p.done?'var(--muted)':'var(--yellow)'}" stroke="var(--bg)" stroke-width="1.5"/>`;
+    if(showNum)g+=`<text x="${px(p)}" y="${(+py(p)+3).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#111">${k+1}</text>`;
+  });
+  if(start)g+=`<rect x="${(+px(start)-7).toFixed(1)}" y="${(+py(start)-7).toFixed(1)}" width="14" height="14" rx="3" fill="var(--ok)"/><text x="${px(start)}" y="${(+py(start)+3).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">S</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gambaran urutan rute">${g}</svg><p class="muted small" style="margin:4px 2px 0">Gambaran urutan kunjungan (garis lurus, bukan peta jalan). <b style="color:var(--ok)">S</b> = titik awal.</p>`;
+}
 function renderList(){
   if(!S.n)return;
   const rows=S.listIds.map(id=>({id,i:findExact(+id)}));
   const found=rows.filter(r=>r.i>=0),miss=rows.filter(r=>r.i<0);
-  if(!rows.length){$('listSum').innerHTML='';$('listRes').innerHTML='';$('listRoute').classList.add('disabled');return}
-  const noT=found.filter(r=>S.lat[r.i]===NONE).length,doneN=found.filter(r=>S.done[r.id]).length;
-  $('listSum').innerHTML=`<div class="panel small"><b>${found.length}</b> ditemukan dari ${rows.length} IDPEL · ${noT} tanpa tikor · <b>${doneN}</b> selesai`+
+  if(!rows.length){$('listSum').innerHTML='';$('listMap').innerHTML='';$('listRes').innerHTML='';$('listRoute').classList.add('disabled');return}
+  const noT=found.filter(r=>S.lat[r.i]===NONE).length,odd=found.filter(r=>S.lat[r.i]!==NONE&&!routable(r.i)).length,doneN=found.filter(r=>S.done[r.id]).length;
+  const seq=found.filter(r=>routable(r.i)).map(r=>Object.assign(ptOf(r.i),{done:!!S.done[r.id]}));
+  const st=S.rStart;
+  let info='';
+  if(st&&seq.length)info=`<div style="margin-top:4px">🔄 Rute ${S.rLoop?'<b>melingkar</b>':'<b>satu arah</b>'} dari ${esc(st.label||'titik awal')} · ±<b>${routeKm(seq,st,S.rLoop).toFixed(1).replace('.',',')} km</b> (garis lurus)</div>`;
+  $('listSum').innerHTML=`<div class="panel small"><b>${found.length}</b> ditemukan dari ${rows.length} IDPEL · ${noT} tanpa tikor${odd?` · ${odd} tikor di luar wilayah (tidak masuk rute)`:''} · <b>${doneN}</b> selesai`+info+
     (miss.length?`<div class="err" style="margin-top:4px">Tidak ditemukan: ${miss.map(r=>r.id).join(', ')}</div>`:'')+'</div>';
-  let k=0;$('listRes').innerHTML=found.map(r=>card(r.i,{num:++k,done:!!S.done[r.id]})).join('');
-  const next=found.filter(r=>!S.done[r.id]&&S.lat[r.i]!==NONE).slice(0,4).map(r=>getRow(r.i));
+  $('listMap').innerHTML=st?routeSvg(seq,st,S.rLoop):'';
+  let k=0;$('listRes').innerHTML=found.map(r=>card(r.i,{num:++k,done:!!S.done[r.id]})).join('')+
+    (st&&S.rLoop&&seq.length?`<div class="card" style="text-align:center"><span class="muted small">🏁 Selesai semua? Kembali ke titik awal</span><div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${st.la.toFixed(6)},${st.lo.toFixed(6)}" target="_blank" rel="noopener" data-log="RUTE_KEMBALI">🧭 Kembali ke titik awal</a></div></div>`:'');
+  const next=found.filter(r=>!S.done[r.id]&&routable(r.i)).slice(0,4).map(r=>getRow(r.i));
   const a=$('listRoute');
   if(next.length){
     const dest=next[next.length-1],wp=next.slice(0,-1).map(ll).join('|');
     a.href=`https://www.google.com/maps/dir/?api=1&destination=${ll(dest)}`+(wp?`&waypoints=${encodeURIComponent(wp)}`:'');
-    a.classList.remove('disabled');
+    a.textContent=`🧭 Rute ${next.length} titik berikutnya`;a.classList.remove('disabled');
+  }else if(st&&S.rLoop&&seq.length){
+    a.href=`https://www.google.com/maps/dir/?api=1&destination=${st.la.toFixed(6)},${st.lo.toFixed(6)}`;a.textContent='🧭 Kembali ke titik awal';a.classList.remove('disabled');
   }else{a.removeAttribute('href');a.classList.add('disabled')}
 }
 $('listGo').addEventListener('click',()=>{
   const ids=[...new Set($('listIn').value.match(/\d{12}/g)||[])];
   if(!ids.length){toast('Tidak ada IDPEL 12 digit');return}
-  S.listIds=ids;S.done={};saveList();renderList();toast(`${ids.length} IDPEL diproses`);
+  S.listIds=ids;S.done={};S.rStart=null;saveList();renderList();toast(`${ids.length} IDPEL diproses. Tekan Susun rute untuk urutan kunjungan.`);
   logEvent('DAFTAR','',`${ids.length} IDPEL: ${ids.slice(0,40).join(',')}${ids.length>40?',…':''}`);
 });
-$('listSort').addEventListener('click',async()=>{
-  if(!S.listIds.length)return;
-  toast('Mencari lokasi…');let usedGps=true;
-  try{await getPos()}catch(e){usedGps=false}
+$('listSort').addEventListener('click',()=>busy($('listSort'),async()=>{
+  if(!S.listIds.length)return toast('Daftar masih kosong');
+  let start=null;
+  try{const p=await getPos();start={la:p.la,lo:p.lo,label:'lokasi Anda'}}catch(e){}
   const rows=S.listIds.map(id=>({id,i:findExact(+id)}));
-  const pts=rows.filter(r=>r.i>=0&&S.lat[r.i]!==NONE),rest=rows.filter(r=>!(r.i>=0&&S.lat[r.i]!==NONE));
-  const P=r=>({la:S.lat[r.i]/1e6,lo:S.lng[r.i]/1e6});
-  const out=[];let cur=usedGps&&S.pos?S.pos:null;
-  if(!cur&&pts.length){const f=pts.shift();out.push(f);cur=P(f)}
-  while(pts.length){let b=0,bd=Infinity;pts.forEach((r,k)=>{const p=P(r),d=dist(cur.la,cur.lo,p.la,p.lo);if(d<bd){bd=d;b=k}});const r=pts.splice(b,1)[0];out.push(r);cur=P(r)}
-  S.listIds=out.concat(rest).map(r=>r.id);saveList();renderList();
-  toast(usedGps?'Diurutkan dari lokasi Anda':'GPS tidak tersedia, diurutkan dari titik pertama');
-});
+  const done=rows.filter(r=>S.done[r.id]&&r.i>=0);
+  const todo=rows.filter(r=>!S.done[r.id]&&routable(r.i));
+  const rest=rows.filter(r=>!done.includes(r)&&!todo.includes(r));
+  if(!todo.length)return toast('Tidak ada IDPEL bertikor yang belum selesai');
+  const P=todo.map(r=>ptOf(r.i));
+  if(!start){const f=P[0];start={la:f.la,lo:f.lo,label:'IDPEL pertama (GPS tidak tersedia)'}}
+  const ord=planRoute(P,start,S.rLoop);
+  S.rStart=start;
+  S.listIds=done.map(r=>r.id).concat(ord.map(k=>todo[k].id),rest.map(r=>r.id));
+  saveList();renderList();
+  const km=routeKm(ord.map(k=>P[k]),start,S.rLoop).toFixed(1).replace('.',',');
+  toast(`Rute ${S.rLoop?'melingkar':'satu arah'} siap · ${todo.length} titik · ±${km} km`);
+  logEvent('RUTE_DIBUAT','',`${todo.length} titik · ${S.rLoop?'melingkar':'satu arah'} · ±${km} km`);
+}));
 $('listCopy').addEventListener('click',()=>{
   const rows=S.listIds.map(id=>findExact(+id)).filter(i=>i>=0);
   if(!rows.length)return toast('Daftar kosong');
   copyText(rows.map((i,k)=>{const o=getRow(i);return `${k+1}. ${o.idpel} - ${o.nama} - ${addr(o)}`+(o.la!=null?` - https://maps.google.com/?q=${ll(o)}`:' - (tikor kosong)')}).join('\n'));
 });
-$('listClear').addEventListener('click',()=>{S.listIds=[];S.done={};saveList();$('listIn').value='';renderList()});
+$('listClear').addEventListener('click',()=>{S.listIds=[];S.done={};S.rStart=null;saveList();$('listIn').value='';renderList()});
 
 /* ===== Tab SEKITAR ===== */
 function nearby(la,lo,radius,limit){

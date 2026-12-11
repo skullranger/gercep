@@ -44,7 +44,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-c
 .c-top{display:flex;align-items:center;gap:8px}
 .num{background:var(--yellow);color:#111;font-weight:700;border-radius:8px;padding:1px 7px;font-size:13px}
 .idpel{font:600 17px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px;cursor:pointer}
-.badge{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(63,185,80,.15);color:var(--ok)}
+.badge{margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(63,185,80,.15);color:var(--ok)}
+.badge.bongkar{background:rgba(227,163,59,.18);color:var(--warn)}
+.badge.hapus{background:rgba(248,102,94,.16);color:var(--danger)}
+.badge.lain{background:rgba(139,152,165,.18);color:var(--muted)}
+.card.nonaktif{border-left:3px solid var(--warn)}
 .nama{font-weight:600;margin-top:4px}
 .alamat{margin-top:2px}
 .meta{color:var(--muted);font-size:13px;margin-top:2px}
@@ -532,12 +536,13 @@ function card(i,opt={}){
   const d=has&&from?' · '+fmtDist(dist(from.la,from.lo,o.la,o.lo))+(opt.from?'':' dari Anda'):'';
   const daya=o.daya?fmtN(+o.daya)+' VA':'';
   const meta=[o.tarif,daya,o.layanan,o.meter].filter(Boolean).join(' · ');
-  return `<div class="card${opt.done?' done':''}">
-  <div class="c-top">${opt.num?`<span class="num">${opt.num}</span>`:''}<span class="idpel" data-act="copyid" data-v="${esc(o.idpel)}" data-log="SALIN_IDPEL" data-idpel="${esc(o.idpel)}" title="Salin IDPEL">${esc(o.idpel)}</span><span class="badge">${esc(o.status)}</span></div>
+  const st=String(o.status||'').toUpperCase(),stCls=st==='AKTIF'?'':st.includes('BONGKAR')?'bongkar':st.includes('HAPUS')?'hapus':'lain',nonAktif=st&&st!=='AKTIF';
+  return `<div class="card${opt.done?' done':''}${nonAktif?' nonaktif':''}">
+  <div class="c-top">${opt.num?`<span class="num">${opt.num}</span>`:''}<span class="idpel" data-act="copyid" data-v="${esc(o.idpel)}" data-log="SALIN_IDPEL" data-idpel="${esc(o.idpel)}" title="Salin IDPEL">${esc(o.idpel)}</span><span class="badge ${stCls}">${esc(o.status||'-')}</span></div>
   <div class="nama">${esc(o.nama)}</div>
   <div class="alamat">${esc(addr(o))}</div>
   <div class="meta">${esc(meta)}</div>
-  ${has?`<div class="koord${out?' warn':''}">📌 ${o.la.toFixed(6)}, ${o.lo.toFixed(6)}${d}${out?' · ⚠ di luar wilayah UP3':''}</div>`:'<div class="koord bad">⚠ Tikor kosong / tidak valid. Cari lewat alamat atau pelanggan sekitar.</div>'}
+  ${has?`<div class="koord${out?' warn':''}">📌 ${o.la.toFixed(6)}, ${o.lo.toFixed(6)}${d}${out?' · ⚠ di luar wilayah UP3':''}</div>`:(nonAktif?`<div class="koord bad">⚠ Tikor kosong · pelanggan sudah ${esc(st)}.</div>`:'<div class="koord bad">⚠ Tikor kosong / tidak valid. Cari lewat alamat atau pelanggan sekitar.</div>')}
   <div class="acts">
     ${has?`<a class="btn primary" href="${navUrl(o)}" target="_blank" rel="noopener" data-log="NAVIGASI" data-idpel="${esc(o.idpel)}">🧭 Navigasi</a><a class="btn" href="${mapUrl(o)}" target="_blank" rel="noopener" data-log="PETA" data-idpel="${esc(o.idpel)}">Peta</a>`:''}
     <button class="btn" data-act="copy" data-i="${i}" data-log="SALIN" data-idpel="${esc(o.idpel)}">Salin</button>

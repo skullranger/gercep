@@ -134,9 +134,9 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   .ctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .side-sticky{position:sticky;top:92px}
   /* CARI: pencarian + hasil di kiri, ringkasan di kanan */
-  #tab-cari.active{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 24px;align-items:start}
+  #tab-cari.active{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto auto 1fr;gap:0 24px;align-items:start}
   #tab-cari.active>*{grid-column:1}
-  #tab-cari.active>#cariSide{grid-column:2;grid-row:1/span 3}
+  #tab-cari.active>#cariSide{grid-column:2;grid-row:1/-1}
   .searchbox{top:68px;padding:0 0 14px}
   #q{font-size:19px;padding:14px 16px}
   .kb{min-width:72px}
@@ -160,9 +160,14 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   /* DAFTAR & SEKITAR: kontrol di kiri, hasil di kanan */
   #tab-daftar.active,#tab-sekitar.active{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 24px;align-items:start}
   #tab-daftar.active>*,#tab-sekitar.active>*{grid-column:1}
-  #tab-daftar.active>#listRes{grid-column:2;grid-row:1/span 10}
+  #tab-daftar.active{grid-template-rows:auto auto auto 1fr}
+  #tab-daftar.active>#listRes{grid-column:2;grid-row:1/-1}
+  #tab-sekitar.active{grid-template-rows:auto 1fr}
+  #tab-sekitar.active>#nearCtl{grid-row:1/-1}
   #tab-sekitar.active>#nearSum{grid-column:2;grid-row:1;margin:0 0 10px}
+  #tab-sekitar.active>#nearSum:empty{display:none}
   #tab-sekitar.active>#nearRes{grid-column:2;grid-row:2}
+  #tab-sekitar.active>#nearSum:empty+#nearRes{grid-row:1/-1}
   #listCtl textarea{min-height:150px}
   #listSum .panel{margin:12px 0}
   #listRes .card:first-child{margin-top:0}

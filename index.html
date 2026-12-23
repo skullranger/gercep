@@ -121,7 +121,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   #banner div{padding:8px 32px}
   /* konten */
   main{margin-left:240px;max-width:none;padding:22px 32px 40px}
-  .tab.active{max-width:1440px;margin:0 auto}
+  .tab.active{max-width:1600px;margin:0 auto}
   .card{padding:16px 18px;transition:border-color .15s}
   .card:hover{border-color:#3a4a5c}
   .idpel{font-size:18px}
@@ -189,7 +189,9 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   #tab-daftar.active,#tab-sekitar.active{grid-template-columns:340px minmax(0,1fr)}
 }
 @media (min-width:1700px){#res,#nearRes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:960px){.placeholder{grid-column:1/-1}.stat b.sm{font-size:15px;padding-top:4px}#listRes{max-width:900px}}
+@media (min-width:960px){.placeholder{grid-column:1/-1}.stat b.sm{font-size:15px;padding-top:4px}}
+@media (min-width:1600px){#tab-daftar.active{grid-template-columns:480px minmax(0,1fr)}#tab-sekitar.active{grid-template-columns:440px minmax(0,1fr)}}
+html[data-theme=light] .card:hover{border-color:#b8c4cf}
 </style>
 </head>
 <body>

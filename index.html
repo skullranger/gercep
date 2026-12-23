@@ -93,6 +93,56 @@ nav button.active{color:var(--accent);font-weight:600}
 label.chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--text);font-size:13.5px;cursor:pointer}
 label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 #listMap svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.nav-brand{display:none}
+/* ===== Tampilan desktop / layar lebar ===== */
+@media (min-width:960px){
+  body{font-size:14.5px}
+  .acts{flex-wrap:nowrap}
+  .brand b span{display:none}
+  nav{top:0;right:auto;width:236px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:0 12px 16px;gap:4px}
+  .nav-brand{display:flex;align-items:center;gap:10px;padding:18px 8px 20px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .nav-brand img{width:40px;height:40px;border-radius:10px}
+  .nav-brand b{display:block;color:var(--yellow);font-size:19px;letter-spacing:1px;line-height:1.1}
+  .nav-brand small{color:var(--muted);font-size:11.5px;line-height:1.3;display:block}
+  nav button{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;font-size:14.5px;text-align:left;color:var(--text)}
+  nav button span{display:inline;font-size:18px;width:24px;text-align:center}
+  nav button:hover{background:var(--card2)}
+  nav button.active{background:rgba(31,162,224,.14);color:var(--accent)}
+  header{margin-left:236px}
+  .bar{padding:14px 32px}
+  .brand b{font-size:18px}
+  .brand small{font-size:12.5px}
+  #banner div{padding:8px 32px}
+  main{margin-left:236px;max-width:none;padding:20px 32px 40px}
+  .tab.active{max-width:1240px;margin:0 auto}
+  .searchbox{top:71px;padding:4px 0 14px}
+  #q{font-size:19px;padding:14px 16px}
+  .kb{min-width:70px}
+  #res,#nearRes{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  #res .card,#nearRes .card{margin:0}
+  #res>.empty,#nearRes>.empty{grid-column:1/-1}
+  .card{padding:16px 18px;border-radius:14px;transition:border-color .15s}
+  .card:hover{border-color:#3a4a5c}
+  .idpel{font-size:18px}
+  .nama{font-size:15.5px}
+  .acts{gap:8px;margin-top:14px}
+  .acts .btn{flex:0 1 auto;min-width:0;padding:8px 16px;min-height:38px}
+  .acts .btn.primary{padding:8px 20px}
+  /* Daftar: kontrol di kiri, daftar kunjungan di kanan */
+  #tab-daftar.active{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:0 24px;align-items:start}
+  #tab-daftar.active>*{grid-column:1}
+  #tab-daftar.active>#listRes{grid-column:2;grid-row:1/span 30}
+  #listRes .card:first-child{margin-top:0}
+  #listMap{position:sticky;top:90px}
+  /* Sekitar & Data */
+  #tab-sekitar.active .row{max-width:760px}
+  #tab-data.active{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #tab-data.active .panel{margin:0}
+  #tab-data.active>p{grid-column:1/-1}
+  #toast{bottom:28px;left:calc(50% + 118px)}
+}
+@media (min-width:1500px){#res,#nearRes{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:2000px){#res,#nearRes{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -114,7 +164,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 </div>
 <header>
   <div class="bar">
-    <div class="brand"><b><span>GERCEP</span> · Tikor Pelanggan UP3 Ciputat</b><small id="dataInfo">memuat data…</small></div>
+    <div class="brand"><b><span>GERCEP · </span>Tikor Pelanggan UP3 Ciputat</b><small id="dataInfo">memuat data…</small></div>
     <button id="btnGps" class="icon" title="Perbarui lokasi saya">📍</button>
   </div>
   <div id="banner"></div>
@@ -198,6 +248,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 </main>
 
 <nav>
+  <div class="nav-brand"><img src="icon-192.png" alt=""><div><b>GERCEP</b><small>Tikor Pelanggan<br>PLN UP3 Ciputat</small></div></div>
   <button data-tab="cari" class="active"><span>🔎</span>Cari</button>
   <button data-tab="daftar"><span>📋</span>Daftar</button>
   <button data-tab="sekitar"><span>🎯</span>Sekitar</button>

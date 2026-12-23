@@ -93,14 +93,16 @@ nav button.active{color:var(--accent);font-weight:600}
 label.chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--text);font-size:13.5px;cursor:pointer}
 label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 #listMap svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.nav-brand{display:none}
+.nav-brand,.nav-foot,.desk,.brand b.ptitle{display:none}
+.ctl{background:none;border:0;padding:0;margin:0;border-radius:0}
 /* ===== Tampilan desktop / layar lebar ===== */
 @media (min-width:960px){
   body{font-size:14.5px}
-  .acts{flex-wrap:nowrap}
-  .brand b span{display:none}
-  nav{top:0;right:auto;width:236px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:0 12px 16px;gap:4px}
-  .nav-brand{display:flex;align-items:center;gap:10px;padding:18px 8px 20px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .mob-only{display:none!important}
+  .desk{display:block}
+  /* sidebar */
+  nav{top:0;right:auto;width:240px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:0 12px 14px;gap:4px}
+  .nav-brand{display:flex;align-items:center;gap:10px;padding:18px 8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
   .nav-brand img{width:40px;height:40px;border-radius:10px}
   .nav-brand b{display:block;color:var(--yellow);font-size:19px;letter-spacing:1px;line-height:1.1}
   .nav-brand small{color:var(--muted);font-size:11.5px;line-height:1.3;display:block}
@@ -108,41 +110,81 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   nav button span{display:inline;font-size:18px;width:24px;text-align:center}
   nav button:hover{background:var(--card2)}
   nav button.active{background:rgba(31,162,224,.14);color:var(--accent)}
-  header{margin-left:236px}
-  .bar{padding:14px 32px}
-  .brand b{font-size:18px}
+  .nav-foot{display:block;margin-top:auto;padding:12px 10px 2px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.5}
+  .nav-foot b{color:var(--text);font-size:13px}
+  /* header */
+  header{margin-left:240px}
+  .bar{padding:14px 32px;min-height:68px}
+  .brand b{display:none}
+  .brand b.ptitle{display:block;font-size:19px}
   .brand small{font-size:12.5px}
   #banner div{padding:8px 32px}
-  main{margin-left:236px;max-width:none;padding:20px 32px 40px}
-  .tab.active{max-width:1240px;margin:0 auto}
-  .searchbox{top:71px;padding:4px 0 14px}
-  #q{font-size:19px;padding:14px 16px}
-  .kb{min-width:70px}
-  #res,#nearRes{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-  #res .card,#nearRes .card{margin:0}
-  #res>.empty,#nearRes>.empty{grid-column:1/-1}
-  .card{padding:16px 18px;border-radius:14px;transition:border-color .15s}
+  /* konten */
+  main{margin-left:240px;max-width:none;padding:22px 32px 40px}
+  .tab.active{max-width:1440px;margin:0 auto}
+  .card{padding:16px 18px;transition:border-color .15s}
   .card:hover{border-color:#3a4a5c}
   .idpel{font-size:18px}
   .nama{font-size:15.5px}
-  .acts{gap:8px;margin-top:14px}
-  .acts .btn{flex:0 1 auto;min-width:0;padding:8px 16px;min-height:38px}
+  .acts{gap:8px;margin-top:14px;flex-wrap:wrap}
+  .acts .btn{flex:0 0 auto;min-width:0;padding:8px 16px;min-height:38px;white-space:nowrap}
   .acts .btn.primary{padding:8px 20px}
-  /* Daftar: kontrol di kiri, daftar kunjungan di kanan */
-  #tab-daftar.active{display:grid;grid-template-columns:minmax(340px,420px) 1fr;gap:0 24px;align-items:start}
-  #tab-daftar.active>*{grid-column:1}
-  #tab-daftar.active>#listRes{grid-column:2;grid-row:1/span 30}
+  .panel{padding:16px 18px}
+  .panel h3{font-size:15.5px;margin-bottom:12px}
+  .ctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .side-sticky{position:sticky;top:92px}
+  /* CARI: pencarian + hasil di kiri, ringkasan di kanan */
+  #tab-cari.active{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0 24px;align-items:start}
+  #tab-cari.active>*{grid-column:1}
+  #tab-cari.active>#cariSide{grid-column:2;grid-row:1/span 3}
+  .searchbox{top:68px;padding:0 0 14px}
+  #q{font-size:19px;padding:14px 16px}
+  .kb{min-width:72px}
+  #res,#nearRes{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+  #res .card,#nearRes .card{margin:0}
+  #res>.empty,#nearRes>.empty{grid-column:1/-1}
+  .welcome{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+  .tipcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .tipcard .ic{font-size:24px}
+  .tipcard b{display:block;margin:8px 0 4px;font-size:15px}
+  .tipcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+  .tipcard code{font:600 13px ui-monospace,Menlo,Consolas,monospace;color:var(--accent)}
+  .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat div{background:var(--card2);border-radius:10px;padding:10px 12px}
+  .stat b{display:block;font-size:20px;line-height:1.2}
+  .stat span{font-size:12px;color:var(--muted)}
+  .recent{display:flex;flex-direction:column;gap:2px;margin:0 -6px}
+  .recent button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-radius:8px;padding:7px 8px;color:var(--text);font:14px ui-monospace,Menlo,Consolas,monospace;cursor:pointer;text-align:left}
+  .recent button:hover{background:var(--card2)}
+  .recent button::after{content:'›';color:var(--muted);font-family:system-ui}
+  /* DAFTAR & SEKITAR: kontrol di kiri, hasil di kanan */
+  #tab-daftar.active,#tab-sekitar.active{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 24px;align-items:start}
+  #tab-daftar.active>*,#tab-sekitar.active>*{grid-column:1}
+  #tab-daftar.active>#listRes{grid-column:2;grid-row:1/span 10}
+  #tab-sekitar.active>#nearSum{grid-column:2;grid-row:1;margin:0 0 10px}
+  #tab-sekitar.active>#nearRes{grid-column:2;grid-row:2}
+  #listCtl textarea{min-height:150px}
+  #listSum .panel{margin:12px 0}
   #listRes .card:first-child{margin-top:0}
-  #listMap{position:sticky;top:90px}
-  /* Sekitar & Data */
-  #tab-sekitar.active .row{max-width:760px}
-  #tab-data.active{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .placeholder{border:1.5px dashed var(--line);border-radius:14px;padding:40px 32px;color:var(--muted);text-align:center}
+  .placeholder .ic{font-size:40px}
+  .placeholder b{display:block;color:var(--text);font-size:16px;margin:10px 0 6px}
+  .placeholder ol{display:inline-block;text-align:left;margin:10px 0 0;padding-left:20px;line-height:1.9}
+  /* DATA: kartu dalam grid */
+  #tab-data.active{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:16px;align-items:start}
   #tab-data.active .panel{margin:0}
+  #p-update{grid-column:span 2}
   #tab-data.active>p{grid-column:1/-1}
-  #toast{bottom:28px;left:calc(50% + 118px)}
+  #toast{bottom:28px;left:calc(50% + 120px)}
 }
-@media (min-width:1500px){#res,#nearRes{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:2000px){#res,#nearRes{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:960px) and (max-width:1250px){
+  #tab-cari.active{grid-template-columns:1fr}
+  #tab-cari.active>#cariSide{display:none}
+  #tab-data.active{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tab-daftar.active,#tab-sekitar.active{grid-template-columns:340px minmax(0,1fr)}
+}
+@media (min-width:1700px){#res,#nearRes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.placeholder{grid-column:1/-1}.stat b.sm{font-size:15px;padding-top:4px}#listRes{max-width:900px}}
 </style>
 </head>
 <body>
@@ -164,7 +206,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 </div>
 <header>
   <div class="bar">
-    <div class="brand"><b><span>GERCEP · </span>Tikor Pelanggan UP3 Ciputat</b><small id="dataInfo">memuat data…</small></div>
+    <div class="brand"><b><span>GERCEP · </span>Tikor Pelanggan UP3 Ciputat</b><b class="ptitle" id="pageTitle">Cari Pelanggan</b><small id="dataInfo">memuat data…</small></div>
     <button id="btnGps" class="icon" title="Perbarui lokasi saya">📍</button>
   </div>
   <div id="banner"></div>
@@ -179,11 +221,13 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
     </div>
     <div id="hint" class="hint"></div>
     <div id="res"></div>
+    <aside id="cariSide" class="desk side-sticky"></aside>
   </section>
 
   <!-- DAFTAR -->
   <section id="tab-daftar" class="tab">
-    <p class="muted small">Tempel banyak IDPEL sekaligus, misalnya dari APKT, daftar putus, atau bongkar rampung. Pemisahnya bebas (baris baru, koma, spasi).</p>
+   <div class="panel ctl" id="listCtl">
+    <p class="muted small" style="margin-top:0">Tempel banyak IDPEL sekaligus, misalnya dari APKT, daftar putus, atau bongkar rampung. Pemisahnya bebas (baris baru, koma, spasi).</p>
     <textarea id="listIn" rows="5" placeholder="543602589120&#10;543602651306"></textarea>
     <div class="row">
       <button id="listGo" class="btn primary">Proses</button>
@@ -195,6 +239,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
       <button id="listCopy" class="btn">Salin daftar</button>
       <button id="listClear" class="btn ghost">Kosongkan</button>
     </div>
+   </div>
     <div id="listSum"></div>
     <div id="listMap"></div>
     <div id="listRes"></div>
@@ -202,7 +247,8 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 
   <!-- SEKITAR -->
   <section id="tab-sekitar" class="tab">
-    <p class="muted small">Cari pelanggan di sekitar lokasi Anda, atau di sekitar pelanggan tertentu (tombol <b>Sekitar</b> pada hasil pencarian).</p>
+   <div class="panel ctl" id="nearCtl">
+    <p class="muted small" style="margin-top:0">Cari pelanggan di sekitar lokasi Anda, atau di sekitar pelanggan tertentu (tombol <b>Sekitar</b> pada hasil pencarian).</p>
     <div class="row">
       <button id="nearGps" class="btn primary">📍 Pakai lokasi saya</button>
       <select id="nearR" style="width:auto">
@@ -216,16 +262,17 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
       <input id="nearManual" placeholder="atau tikor manual: -6.3188, 106.7220" inputmode="decimal">
       <button id="nearManualGo" class="btn">Cari</button>
     </div>
+   </div>
     <div id="nearSum" class="muted small"></div>
-    <div id="nearRes"></div>
+    <div id="nearRes"><div class="placeholder desk"><div class="ic">🎯</div><b>Lihat pelanggan di sekitar sebuah titik</b>Klik <b style="display:inline;font-size:inherit">Pakai lokasi saya</b>, isi tikor manual, atau tekan tombol <b style="display:inline;font-size:inherit">Sekitar</b> pada kartu pelanggan di menu Cari.</div></div>
   </section>
 
   <!-- DATA -->
   <section id="tab-data" class="tab">
-    <div class="panel"><h3>Akun</h3><div id="acct"></div>
+    <div class="panel" id="p-akun"><h3>Akun</h3><div id="acct"></div>
       <div class="row"><button id="btnSync" class="btn">🔄 Sinkron sekarang</button><button id="btnLogout" class="btn danger">Keluar dari HP ini</button></div></div>
-    <div class="panel"><h3>Data di HP ini</h3><div id="dataStat"></div></div>
-    <div class="panel">
+    <div class="panel" id="p-stat"><h3>Data di HP ini</h3><div id="dataStat"></div></div>
+    <div class="panel" id="p-update">
       <h3>Update data</h3>
       <p class="muted small" id="impHelp"></p>
       <label id="dateWrap">Tanggal data DIL<input type="date" id="dataDate"></label>
@@ -235,15 +282,15 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
       <div class="row"><button id="btnPull" class="btn">⬇ Unduh data terbaru</button></div>
       <p class="muted small" id="dlNote"></p>
     </div>
-    <div class="panel">
+    <div class="panel" id="p-tema">
       <h3>Tampilan</h3>
       <select id="theme"><option value="dark">Gelap</option><option value="light">Terang</option><option value="system">Ikuti sistem</option></select>
     </div>
-    <div class="panel">
+    <div class="panel" id="p-hapus">
       <h3>Hapus data pelanggan</h3>
       <div class="row"><button id="btnDel" class="btn danger">Hapus data pelanggan dari HP ini</button></div>
     </div>
-    <p class="muted small" style="text-align:center"><b>GERCEP</b> · Geolokasi Rumah Pelanggan Cepat<br>Versi 0.5 · data terenkripsi & tersimpan hanya di perangkat ini</p>
+    <p class="muted small" style="text-align:center"><b>GERCEP</b> · Geolokasi Rumah Pelanggan Cepat<br>Versi 0.6 · data terenkripsi & tersimpan hanya di perangkat ini</p>
   </section>
 </main>
 
@@ -253,6 +300,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   <button data-tab="daftar"><span>📋</span>Daftar</button>
   <button data-tab="sekitar"><span>🎯</span>Sekitar</button>
   <button data-tab="data"><span>🗂️</span>Data</button>
+  <div class="nav-foot" id="navFoot"></div>
 </nav>
 <div id="toast"></div>
 <div id="overlay"><div class="box"><div class="spin"></div><div id="ovMsg"></div></div></div>
@@ -610,12 +658,29 @@ function card(i,opt={}){
 
 /* ===== Tab CARI ===== */
 let hist=ls.get('tikor_hist',[]);
-function addHist(id){hist=[id,...hist.filter(x=>x!==id)].slice(0,12);ls.set('tikor_hist',hist)}
+function addHist(id){hist=[id,...hist.filter(x=>x!==id)].slice(0,12);ls.set('tikor_hist',hist);renderSide()}
 function showHint(){
-  let h='';
+  let h='<div class="mob-only">';
   if(hist.length)h+=`<div class="muted small">Terakhir dicari</div><div class="chips">${hist.map(x=>`<button class="chip" data-act="fill" data-v="${x}">${x}</button>`).join('')}</div>`;
-  h+='<div class="muted small">Tips: ketik 12 digit IDPEL untuk hasil instan, atau 4+ digit terakhir bila IDPEL tidak lengkap. Tombol ABC untuk cari nama/alamat.</div>';
+  h+='<div class="muted small">Tips: ketik 12 digit IDPEL untuk hasil instan, atau 4+ digit terakhir bila IDPEL tidak lengkap. Tombol ABC untuk cari nama/alamat.</div></div>';
+  h+=`<div class="welcome desk">
+    <div class="tipcard"><div class="ic">🔢</div><b>IDPEL lengkap</b><p>Ketik 12 digit, hasil muncul seketika. Contoh <code>543602589120</code></p></div>
+    <div class="tipcard"><div class="ic">✂️</div><b>IDPEL tidak lengkap</b><p>Cukup 4 digit awal atau akhir, misalnya <code>9120</code>. Maksimal 30 hasil.</p></div>
+    <div class="tipcard"><div class="ic">🔤</div><b>Nama atau alamat</b><p>Tekan <b style="display:inline;font-size:inherit;margin:0">ABC</b>, lalu ketik nama, jalan, atau kelurahan. Gabungkan kata agar lebih tepat.</p></div>
+  </div>`;
   $('hint').innerHTML=h;
+}
+function renderSide(){
+  const el=$('cariSide');if(!el)return;
+  const st=S.stat||{},m=S.meta||{};
+  let h='';
+  if(S.n)h+=`<div class="panel"><h3>Data pelanggan</h3><div class="stat">
+    <div><b>${fmtN(S.n)}</b><span>pelanggan</span></div>
+    <div><b>${S.n?((st.valid||0)/S.n*100).toFixed(1).replace('.',','):0}%</b><span>tikor valid</span></div>
+    <div><b>${fmtN(st.none||0)}</b><span>tikor kosong</span></div>
+    <div><b class="sm">${esc(fmtDate(m.date))}</b><span>tanggal data</span></div></div></div>`;
+  h+=`<div class="panel"><h3>Terakhir dicari</h3>${hist.length?`<div class="recent">${hist.slice(0,8).map(x=>`<button data-act="fill" data-v="${x}">${x}</button>`).join('')}</div>`:'<p class="muted small" style="margin:0">Belum ada pencarian.</p>'}</div>`;
+  el.innerHTML=h;
 }
 let lastLogged='',slTimer;
 function logSearch(q,r){
@@ -712,7 +777,7 @@ function renderList(){
   if(!S.n)return;
   const rows=S.listIds.map(id=>({id,i:findExact(+id)}));
   const found=rows.filter(r=>r.i>=0),miss=rows.filter(r=>r.i<0);
-  if(!rows.length){$('listSum').innerHTML='';$('listMap').innerHTML='';$('listRes').innerHTML='';$('listRoute').classList.add('disabled');return}
+  if(!rows.length){$('listSum').innerHTML='';$('listMap').innerHTML='';$('listRes').innerHTML='<div class="placeholder desk"><div class="ic">🗺️</div><b>Daftar kunjungan akan tampil di sini</b><ol><li>Tempel IDPEL di kotak sebelah kiri</li><li>Klik <b style="display:inline;font-size:inherit;margin:0">Proses</b></li><li>Klik <b style="display:inline;font-size:inherit;margin:0">Susun rute</b> untuk urutan kunjungan melingkar</li></ol></div>';$('listRoute').classList.add('disabled');return}
   const noT=found.filter(r=>S.lat[r.i]===NONE).length,odd=found.filter(r=>S.lat[r.i]!==NONE&&!routable(r.i)).length,doneN=found.filter(r=>S.done[r.id]).length;
   const seq=found.filter(r=>routable(r.i)).map(r=>Object.assign(ptOf(r.i),{done:!!S.done[r.id]}));
   const st=S.rStart;
@@ -808,7 +873,9 @@ document.addEventListener('click',e=>{
 });
 
 /* ===== Navigasi tab ===== */
+const TITLES={cari:'Cari Pelanggan',daftar:'Daftar Kunjungan & Rute',sekitar:'Pelanggan Sekitar',data:'Data & Akun'};
 function showTab(t){
+  $('pageTitle').textContent=TITLES[t]||'';
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('active',s.id==='tab-'+t));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
 }
@@ -1038,6 +1105,8 @@ $('theme').addEventListener('change',()=>{ls.set('tikor_theme',$('theme').value)
 function renderBanner(){$('banner').innerHTML=(S.dlMsg?`<div class="info">${esc(S.dlMsg)}</div>`:'')+(S._ban||[]).join('')}
 function refreshAll(){
   const m=S.meta||{},se=S.sess,admin=se&&se.peran==='ADMIN';
+  $('navFoot').innerHTML=se?`<b>${esc(se.nama)}</b><br>${esc(se.id)} · ${esc(se.peran)}<br>GERCEP v0.6`:'GERCEP v0.6';
+  renderSide();
   $('dataInfo').textContent=S.n?`${fmtN(S.n)} pelanggan · data ${fmtDate(m.date)}`:'Belum ada data pelanggan';
   const ban=[];
   if(S.dataErr)ban.push(`<div class="warn">⚠ ${esc(S.dataErr)}</div>`);

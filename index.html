@@ -20,6 +20,15 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .brand b span{color:var(--yellow)}
 .brand small{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;height:40px;min-width:40px;font-size:18px}
+.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn .i{width:17px;height:17px}.icon .i{width:20px;height:20px;vertical-align:middle}
+nav button span .i{width:22px;height:22px;vertical-align:middle}
+.ic .i{width:26px;height:26px;color:var(--accent)}
+.btn,.icon,.kb,nav button{transition:background-color .15s,border-color .15s,color .15s,opacity .15s}
+.btn:hover{border-color:var(--muted)}.btn.primary:hover{filter:brightness(1.08);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.idpel,.koord,.stat b,.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #banner:empty{display:none}
 #banner div{padding:7px 14px;font-size:12.5px;border-top:1px solid var(--line)}
 #banner .info{background:rgba(31,162,224,.12)}
@@ -145,7 +154,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   #res>.empty,#nearRes>.empty{grid-column:1/-1}
   .welcome{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
   .tipcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .tipcard .ic{font-size:24px}
+  .tipcard .ic{line-height:0}
   .tipcard b{display:block;margin:8px 0 4px;font-size:15px}
   .tipcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
   .tipcard code{font:600 13px ui-monospace,Menlo,Consolas,monospace;color:var(--accent)}
@@ -172,7 +181,7 @@ label.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
   #listSum .panel{margin:12px 0}
   #listRes .card:first-child{margin-top:0}
   .placeholder{border:1.5px dashed var(--line);border-radius:14px;padding:40px 32px;color:var(--muted);text-align:center}
-  .placeholder .ic{font-size:40px}
+  .placeholder .ic{line-height:0;margin-bottom:10px}.placeholder .ic .i{width:40px;height:40px}
   .placeholder b{display:block;color:var(--text);font-size:16px;margin:10px 0 6px}
   .placeholder ol{display:inline-block;text-align:left;margin:10px 0 0;padding-left:20px;line-height:1.9}
   /* DATA: kartu dalam grid */
@@ -214,7 +223,7 @@ html[data-theme=light] .card:hover{border-color:#b8c4cf}
 <header>
   <div class="bar">
     <div class="brand"><b><span>GERCEP · </span>Tikor Pelanggan UP3 Ciputat</b><b class="ptitle" id="pageTitle">Cari Pelanggan</b><small id="dataInfo">memuat data…</small></div>
-    <button id="btnGps" class="icon" title="Perbarui lokasi saya">📍</button>
+    <button id="btnGps" class="icon" title="Perbarui lokasi saya" aria-label="Perbarui lokasi saya"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></button>
   </div>
   <div id="banner"></div>
 </header>
@@ -238,11 +247,11 @@ html[data-theme=light] .card:hover{border-color:#b8c4cf}
     <textarea id="listIn" rows="5" placeholder="543602589120&#10;543602651306"></textarea>
     <div class="row">
       <button id="listGo" class="btn primary">Proses</button>
-      <button id="listSort" class="btn">🔄 Susun rute</button>
+      <button id="listSort" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg> Susun rute</button>
     </div>
     <label class="chk"><input type="checkbox" id="listLoop" checked> Rute melingkar (kembali ke titik awal)</label>
     <div class="row">
-      <a id="listRoute" class="btn disabled" target="_blank" rel="noopener" data-log="RUTE">🧭 Rute 4 titik berikutnya</a>
+      <a id="listRoute" class="btn disabled" target="_blank" rel="noopener" data-log="RUTE"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8z"/></svg> Rute 4 titik berikutnya</a>
       <button id="listCopy" class="btn">Salin daftar</button>
       <button id="listClear" class="btn ghost">Kosongkan</button>
     </div>
@@ -257,7 +266,7 @@ html[data-theme=light] .card:hover{border-color:#b8c4cf}
    <div class="panel ctl" id="nearCtl">
     <p class="muted small" style="margin-top:0">Cari pelanggan di sekitar lokasi Anda, atau di sekitar pelanggan tertentu (tombol <b>Sekitar</b> pada hasil pencarian).</p>
     <div class="row">
-      <button id="nearGps" class="btn primary">📍 Pakai lokasi saya</button>
+      <button id="nearGps" class="btn primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg> Pakai lokasi saya</button>
       <select id="nearR" style="width:auto">
         <option value="100">Radius 100 m</option>
         <option value="250" selected>Radius 250 m</option>
@@ -271,13 +280,13 @@ html[data-theme=light] .card:hover{border-color:#b8c4cf}
     </div>
    </div>
     <div id="nearSum" class="muted small"></div>
-    <div id="nearRes"><div class="placeholder desk"><div class="ic">🎯</div><b>Lihat pelanggan di sekitar sebuah titik</b>Klik <b style="display:inline;font-size:inherit">Pakai lokasi saya</b>, isi tikor manual, atau tekan tombol <b style="display:inline;font-size:inherit">Sekitar</b> pada kartu pelanggan di menu Cari.</div></div>
+    <div id="nearRes"><div class="placeholder desk"><div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><b>Lihat pelanggan di sekitar sebuah titik</b>Klik <b style="display:inline;font-size:inherit">Pakai lokasi saya</b>, isi tikor manual, atau tekan tombol <b style="display:inline;font-size:inherit">Sekitar</b> pada kartu pelanggan di menu Cari.</div></div>
   </section>
 
   <!-- DATA -->
   <section id="tab-data" class="tab">
     <div class="panel" id="p-akun"><h3>Akun</h3><div id="acct"></div>
-      <div class="row"><button id="btnSync" class="btn">🔄 Sinkron sekarang</button><button id="btnLogout" class="btn danger">Keluar dari HP ini</button></div></div>
+      <div class="row"><button id="btnSync" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Sinkron sekarang</button><button id="btnLogout" class="btn danger">Keluar dari HP ini</button></div></div>
     <div class="panel" id="p-stat"><h3>Data di HP ini</h3><div id="dataStat"></div></div>
     <div class="panel" id="p-update">
       <h3>Update data</h3>
@@ -285,8 +294,8 @@ html[data-theme=light] .card:hover{border-color:#b8c4cf}
       <label id="dateWrap">Tanggal data DIL<input type="date" id="dataDate"></label>
       <input type="file" id="fileIn">
       <div id="impRep"></div>
-      <div class="row" id="dlWrap"><button id="btnPub" class="btn primary">📤 Terbitkan ke petugas</button><button id="btnDl" class="btn">⬇ Unduh file .gercep</button></div>
-      <div class="row"><button id="btnPull" class="btn">⬇ Unduh data terbaru</button></div>
+      <div class="row" id="dlWrap"><button id="btnPub" class="btn primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg> Terbitkan ke petugas</button><button id="btnDl" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Unduh file .gercep</button></div>
+      <div class="row"><button id="btnPull" class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Unduh data terbaru</button></div>
       <p class="muted small" id="dlNote"></p>
     </div>
     <div class="panel" id="p-tema">
@@ -297,22 +306,24 @@ html[data-theme=light] .card:hover{border-color:#b8c4cf}
       <h3>Hapus data pelanggan</h3>
       <div class="row"><button id="btnDel" class="btn danger">Hapus data pelanggan dari HP ini</button></div>
     </div>
-    <p class="muted small" style="text-align:center"><b>GERCEP</b> · Geolokasi Rumah Pelanggan Cepat<br>Versi 0.6 · data terenkripsi & tersimpan hanya di perangkat ini</p>
+    <p class="muted small" style="text-align:center"><b>GERCEP</b> · Geolokasi Rumah Pelanggan Cepat<br>Versi 0.7 · data terenkripsi & tersimpan hanya di perangkat ini</p>
   </section>
 </main>
 
 <nav>
   <div class="nav-brand"><img src="icon-192.png" alt=""><div><b>GERCEP</b><small>Tikor Pelanggan<br>PLN UP3 Ciputat</small></div></div>
-  <button data-tab="cari" class="active"><span>🔎</span>Cari</button>
-  <button data-tab="daftar"><span>📋</span>Daftar</button>
-  <button data-tab="sekitar"><span>🎯</span>Sekitar</button>
-  <button data-tab="data"><span>🗂️</span>Data</button>
+  <button data-tab="cari" class="active"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>Cari</button>
+  <button data-tab="daftar"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></span>Daftar</button>
+  <button data-tab="sekitar"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>Sekitar</button>
+  <button data-tab="data"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>Data</button>
   <div class="nav-foot" id="navFoot"></div>
 </nav>
 <div id="toast"></div>
 <div id="overlay"><div class="box"><div class="spin"></div><div id="ovMsg"></div></div></div>
 
 <script>
+const ICONS={"search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "list": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4M12 16h4M8 11h.01M8 16h.01\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "db": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>", "pin": "<path d=\"M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "gps": "<path d=\"M2 12h3M19 12h3M12 2v3M12 19v3\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "nav": "<path d=\"M3 11 22 2l-9 19-2-8z\"/>", "route": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>", "sync": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "undo": "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 0 11H11\"/>", "alert": "<path d=\"m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3\"/><path d=\"M12 9v4M12 17h.01\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "up": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5M12 3v12\"/>", "down": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5M12 15V3\"/>", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7\"/>", "map": "<path d=\"M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z\"/><path d=\"M15 5.76v15M9 3.24v15\"/>", "hash": "<path d=\"M4 9h16M4 15h16M10 3 8 21M16 3l-2 18\"/>", "cut": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M8.12 8.12 12 12M20 4 8.12 15.88\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M14.8 14.8 20 20\"/>", "type": "<path d=\"M4 7V4h16v3M9 20h6M12 4v16\"/>"};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
 'use strict';
 /* ===== Konfigurasi ===== */
 const BBOX = {latMin:-6.42, latMax:-6.26, lngMin:106.67, lngMax:106.83}; // wilayah UP3 Ciputat dari sebaran DIL Sep 2026 (99,9% tikor + margin)
@@ -515,7 +526,7 @@ function gate(v,msg,isErr){
   if(v==='kode')setTimeout(()=>{try{$('gKode').focus()}catch(e){}},100);
 }
 const hideGate=()=>$('gate').classList.remove('show');
-async function busy(btn,fn){const t=btn.textContent;btn.disabled=true;btn.textContent='Memproses…';try{await fn()}finally{btn.disabled=false;btn.textContent=t}}
+async function busy(btn,fn){const t=btn.innerHTML;btn.disabled=true;btn.textContent='Memproses…';try{await fn()}finally{btn.disabled=false;btn.innerHTML=t}}
 $('gGo').addEventListener('click',()=>busy($('gGo'),async()=>{
   const code=$('gKode').value.trim();
   if(code.replace(/[^0-9a-z]/gi,'').length<8)return gate('kode','Kode akses belum lengkap.',true);
@@ -564,12 +575,12 @@ async function checkUpdate(force){
   try{
     const parts=[];
     for(let i=0;i<p.parts;i++){
-      S.dlMsg=`⬇ Mengunduh ${label}… ${Math.round(i/p.parts*100)}%`;renderBanner();
+      S.dlMsg=`Mengunduh ${label}… ${Math.round(i/p.parts*100)}%`;renderBanner();
       const r=await api('pkgChunk',{token:S.sess.token,ver:p.ver,i},false,180000);
       if(!r.ok){if(r.revoked){S.dlMsg='';return revoked(r.msg)}throw new Error(r.msg||'Server menolak permintaan.')}
       parts.push(unb64(r.data));
     }
-    S.dlMsg=`⬇ Menyimpan ${label}…`;renderBanner();
+    S.dlMsg=`Menyimpan ${label}…`;renderBanner();
     const blob=new Blob(parts,{type:'application/octet-stream'});
     const text=await openPackage(blob);
     await loadText(text);S.blob=blob;S.pkgVer=p.ver;S.dataErr='';await persist();
@@ -653,13 +664,13 @@ function card(i,opt={}){
   <div class="nama">${esc(o.nama)}</div>
   <div class="alamat">${esc(addr(o))}</div>
   <div class="meta">${esc(meta)}</div>
-  ${has?`<div class="koord${out?' warn':''}">📌 ${o.la.toFixed(6)}, ${o.lo.toFixed(6)}${d}${out?' · ⚠ di luar wilayah UP3':''}</div>`:(nonAktif?`<div class="koord bad">⚠ Tikor kosong · pelanggan sudah ${esc(st)}.</div>`:'<div class="koord bad">⚠ Tikor kosong / tidak valid. Cari lewat alamat atau pelanggan sekitar.</div>')}
+  ${has?`<div class="koord${out?' warn':''}">${ic('pin')} ${o.la.toFixed(6)}, ${o.lo.toFixed(6)}${d}${out?' · '+ic('alert')+' di luar wilayah UP3':''}</div>`:(nonAktif?`<div class="koord bad">${ic('alert')} Tikor kosong · pelanggan sudah ${esc(st)}.</div>`:`<div class="koord bad">${ic('alert')} Tikor kosong / tidak valid. Cari lewat alamat atau pelanggan sekitar.</div>`)}
   <div class="acts">
-    ${has?`<a class="btn primary" href="${navUrl(o)}" target="_blank" rel="noopener" data-log="NAVIGASI" data-idpel="${esc(o.idpel)}">🧭 Navigasi</a><a class="btn" href="${mapUrl(o)}" target="_blank" rel="noopener" data-log="PETA" data-idpel="${esc(o.idpel)}">Peta</a>`:''}
+    ${has?`<a class="btn primary" href="${navUrl(o)}" target="_blank" rel="noopener" data-log="NAVIGASI" data-idpel="${esc(o.idpel)}">${ic('nav')} Navigasi</a><a class="btn" href="${mapUrl(o)}" target="_blank" rel="noopener" data-log="PETA" data-idpel="${esc(o.idpel)}">Peta</a>`:''}
     <button class="btn" data-act="copy" data-i="${i}" data-log="SALIN" data-idpel="${esc(o.idpel)}">Salin</button>
     <a class="btn" href="https://wa.me/?text=${encodeURIComponent(shareText(o))}" target="_blank" rel="noopener" data-log="KIRIM_WA" data-idpel="${esc(o.idpel)}">WA</a>
     ${has?`<button class="btn" data-act="near" data-i="${i}" data-log="SEKITAR" data-idpel="${esc(o.idpel)}">Sekitar</button>`:''}
-    ${opt.num?`<button class="btn" data-act="done" data-v="${esc(o.idpel)}" data-log="${opt.done?'BATAL_SELESAI':'SELESAI'}" data-idpel="${esc(o.idpel)}">${opt.done?'↩ Batal':'✔ Selesai'}</button>`:''}
+    ${opt.num?`<button class="btn" data-act="done" data-v="${esc(o.idpel)}" data-log="${opt.done?'BATAL_SELESAI':'SELESAI'}" data-idpel="${esc(o.idpel)}">${opt.done?ic('undo')+' Batal':ic('check')+' Selesai'}</button>`:''}
   </div></div>`;
 }
 
@@ -671,9 +682,9 @@ function showHint(){
   if(hist.length)h+=`<div class="muted small">Terakhir dicari</div><div class="chips">${hist.map(x=>`<button class="chip" data-act="fill" data-v="${x}">${x}</button>`).join('')}</div>`;
   h+='<div class="muted small">Tips: ketik 12 digit IDPEL untuk hasil instan, atau 4+ digit terakhir bila IDPEL tidak lengkap. Tombol ABC untuk cari nama/alamat.</div></div>';
   h+=`<div class="welcome desk">
-    <div class="tipcard"><div class="ic">🔢</div><b>IDPEL lengkap</b><p>Ketik 12 digit, hasil muncul seketika. Contoh <code>543602589120</code></p></div>
-    <div class="tipcard"><div class="ic">✂️</div><b>IDPEL tidak lengkap</b><p>Cukup 4 digit awal atau akhir, misalnya <code>9120</code>. Maksimal 30 hasil.</p></div>
-    <div class="tipcard"><div class="ic">🔤</div><b>Nama atau alamat</b><p>Tekan <b style="display:inline;font-size:inherit;margin:0">ABC</b>, lalu ketik nama, jalan, atau kelurahan. Gabungkan kata agar lebih tepat.</p></div>
+    <div class="tipcard"><div class="ic">${ic('hash')}</div><b>IDPEL lengkap</b><p>Ketik 12 digit, hasil muncul seketika. Contoh <code>543602589120</code></p></div>
+    <div class="tipcard"><div class="ic">${ic('cut')}</div><b>IDPEL tidak lengkap</b><p>Cukup 4 digit awal atau akhir, misalnya <code>9120</code>. Maksimal 30 hasil.</p></div>
+    <div class="tipcard"><div class="ic">${ic('type')}</div><b>Nama atau alamat</b><p>Tekan <b style="display:inline;font-size:inherit;margin:0">ABC</b>, lalu ketik nama, jalan, atau kelurahan. Gabungkan kata agar lebih tepat.</p></div>
   </div>`;
   $('hint').innerHTML=h;
 }
@@ -784,25 +795,25 @@ function renderList(){
   if(!S.n)return;
   const rows=S.listIds.map(id=>({id,i:findExact(+id)}));
   const found=rows.filter(r=>r.i>=0),miss=rows.filter(r=>r.i<0);
-  if(!rows.length){$('listSum').innerHTML='';$('listMap').innerHTML='';$('listRes').innerHTML='<div class="placeholder desk"><div class="ic">🗺️</div><b>Daftar kunjungan akan tampil di sini</b><ol><li>Tempel IDPEL di kotak sebelah kiri</li><li>Klik <b style="display:inline;font-size:inherit;margin:0">Proses</b></li><li>Klik <b style="display:inline;font-size:inherit;margin:0">Susun rute</b> untuk urutan kunjungan melingkar</li></ol></div>';$('listRoute').classList.add('disabled');return}
+  if(!rows.length){$('listSum').innerHTML='';$('listMap').innerHTML='';$('listRes').innerHTML='<div class="placeholder desk"><div class="ic">'+ic('map')+'</div><b>Daftar kunjungan akan tampil di sini</b><ol><li>Tempel IDPEL di kotak sebelah kiri</li><li>Klik <b style="display:inline;font-size:inherit;margin:0">Proses</b></li><li>Klik <b style="display:inline;font-size:inherit;margin:0">Susun rute</b> untuk urutan kunjungan melingkar</li></ol></div>';$('listRoute').classList.add('disabled');return}
   const noT=found.filter(r=>S.lat[r.i]===NONE).length,odd=found.filter(r=>S.lat[r.i]!==NONE&&!routable(r.i)).length,doneN=found.filter(r=>S.done[r.id]).length;
   const seq=found.filter(r=>routable(r.i)).map(r=>Object.assign(ptOf(r.i),{done:!!S.done[r.id]}));
   const st=S.rStart;
   let info='';
-  if(st&&seq.length)info=`<div style="margin-top:4px">🔄 Rute ${S.rLoop?'<b>melingkar</b>':'<b>satu arah</b>'} dari ${esc(st.label||'titik awal')} · ±<b>${routeKm(seq,st,S.rLoop).toFixed(1).replace('.',',')} km</b> (garis lurus)</div>`;
+  if(st&&seq.length)info=`<div style="margin-top:4px">${ic('route')} Rute ${S.rLoop?'<b>melingkar</b>':'<b>satu arah</b>'} dari ${esc(st.label||'titik awal')} · ±<b>${routeKm(seq,st,S.rLoop).toFixed(1).replace('.',',')} km</b> (garis lurus)</div>`;
   $('listSum').innerHTML=`<div class="panel small"><b>${found.length}</b> ditemukan dari ${rows.length} IDPEL · ${noT} tanpa tikor${odd?` · ${odd} tikor di luar wilayah (tidak masuk rute)`:''} · <b>${doneN}</b> selesai`+info+
     (miss.length?`<div class="err" style="margin-top:4px">Tidak ditemukan: ${miss.map(r=>r.id).join(', ')}</div>`:'')+'</div>';
   $('listMap').innerHTML=st?routeSvg(seq,st,S.rLoop):'';
   let k=0;$('listRes').innerHTML=found.map(r=>card(r.i,{num:++k,done:!!S.done[r.id]})).join('')+
-    (st&&S.rLoop&&seq.length?`<div class="card" style="text-align:center"><span class="muted small">🏁 Selesai semua? Kembali ke titik awal</span><div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${st.la.toFixed(6)},${st.lo.toFixed(6)}" target="_blank" rel="noopener" data-log="RUTE_KEMBALI">🧭 Kembali ke titik awal</a></div></div>`:'');
+    (st&&S.rLoop&&seq.length?`<div class="card" style="text-align:center"><span class="muted small">${ic('flag')} Selesai semua? Kembali ke titik awal</span><div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${st.la.toFixed(6)},${st.lo.toFixed(6)}" target="_blank" rel="noopener" data-log="RUTE_KEMBALI">${ic('nav')} Kembali ke titik awal</a></div></div>`:'');
   const next=found.filter(r=>!S.done[r.id]&&routable(r.i)).slice(0,4).map(r=>getRow(r.i));
   const a=$('listRoute');
   if(next.length){
     const dest=next[next.length-1],wp=next.slice(0,-1).map(ll).join('|');
     a.href=`https://www.google.com/maps/dir/?api=1&destination=${ll(dest)}`+(wp?`&waypoints=${encodeURIComponent(wp)}`:'');
-    a.textContent=`🧭 Rute ${next.length} titik berikutnya`;a.classList.remove('disabled');
+    a.innerHTML=`${ic('nav')} Rute ${next.length} titik berikutnya`;a.classList.remove('disabled');
   }else if(st&&S.rLoop&&seq.length){
-    a.href=`https://www.google.com/maps/dir/?api=1&destination=${st.la.toFixed(6)},${st.lo.toFixed(6)}`;a.textContent='🧭 Kembali ke titik awal';a.classList.remove('disabled');
+    a.href=`https://www.google.com/maps/dir/?api=1&destination=${st.la.toFixed(6)},${st.lo.toFixed(6)}`;a.innerHTML=ic('nav')+' Kembali ke titik awal';a.classList.remove('disabled');
   }else{a.removeAttribute('href');a.classList.add('disabled')}
 }
 $('listGo').addEventListener('click',()=>{
@@ -1053,7 +1064,7 @@ $('fileIn').addEventListener('change',async e=>{
       overlay('Menyusun index…');await paint();
       await loadText(text);S.blob=new Blob([f],{type:'application/octet-stream'});S.pkgVer=null;await persist();S.dataErr='';
       logEvent('IMPOR_PAKET','',`data ${S.meta.date} · ${S.n} pelanggan`);
-      $('impRep').innerHTML=`<p class="small" style="color:var(--ok)">✔ Data dimuat: ${fmtN(S.n)} pelanggan, data ${esc(fmtDate(S.meta.date))}.</p>`;
+      $('impRep').innerHTML=`<p class="small" style="color:var(--ok)">${ic('check')} Data dimuat: ${fmtN(S.n)} pelanggan, data ${esc(fmtDate(S.meta.date))}.</p>`;
     }else if(await isGz(f)){
       throw new Error('Ini paket versi lama (tanpa enkripsi) dan sudah tidak berlaku. Minta paket .gercep terbaru ke admin.');
     }else if(!S.sess||S.sess.peran!=='ADMIN'){
@@ -1065,7 +1076,7 @@ $('fileIn').addEventListener('change',async e=>{
       const b=$('copyRep');if(b)b.onclick=()=>copyText($('impRep').querySelector('pre').textContent);
     }
     toast('Data berhasil dimuat');
-  }catch(err){$('impRep').innerHTML=`<p class="err small">✖ ${esc(err.message||err)}</p>`}
+  }catch(err){$('impRep').innerHTML=`<p class="err small">${ic('x')} ${esc(err.message||err)}</p>`}
   finally{overlay(null);e.target.value='';refreshAll()}
 });
 $('btnDl').addEventListener('click',()=>{
@@ -1109,18 +1120,18 @@ function applyTheme(){
 }
 $('theme').addEventListener('change',()=>{ls.set('tikor_theme',$('theme').value);applyTheme()});
 
-function renderBanner(){$('banner').innerHTML=(S.dlMsg?`<div class="info">${esc(S.dlMsg)}</div>`:'')+(S._ban||[]).join('')}
+function renderBanner(){$('banner').innerHTML=(S.dlMsg?`<div class="info">${ic('down')} ${esc(S.dlMsg)}</div>`:'')+(S._ban||[]).join('')}
 function refreshAll(){
   const m=S.meta||{},se=S.sess,admin=se&&se.peran==='ADMIN';
-  $('navFoot').innerHTML=se?`<b>${esc(se.nama)}</b><br>${esc(se.id)} · ${esc(se.peran)}<br>GERCEP v0.6`:'GERCEP v0.6';
+  $('navFoot').innerHTML=se?`<b>${esc(se.nama)}</b><br>${esc(se.id)} · ${esc(se.peran)}<br>GERCEP v0.7`:'GERCEP v0.6';
   renderSide();
   $('dataInfo').textContent=S.n?`${fmtN(S.n)} pelanggan · data ${fmtDate(m.date)}`:'Belum ada data pelanggan';
   const ban=[];
-  if(S.dataErr)ban.push(`<div class="warn">⚠ ${esc(S.dataErr)}</div>`);
+  if(S.dataErr)ban.push(`<div class="warn">${ic('alert')} ${esc(S.dataErr)}</div>`);
   else if(se&&!S.n&&!S.dlMsg)ban.push(se.paket?'<div class="info">Belum ada data di HP ini. Sambungkan internet agar data terunduh otomatis.</div>':'<div class="info">Belum ada data. Admin belum menerbitkan data.</div>');
-  if(S.dlErr)ban.push(`<div class="warn">⚠ ${esc(S.dlErr)}</div>`);
+  if(S.dlErr)ban.push(`<div class="warn">${ic('alert')} ${esc(S.dlErr)}</div>`);
   const age=m.date?Math.floor((Date.now()-new Date(m.date+'T00:00:00'))/864e5):0;
-  if(S.n&&age>STALE_DAYS)ban.push(`<div class="warn">⚠ Data sudah ${age} hari. Mohon update di kantor.</div>`);
+  if(S.n&&age>STALE_DAYS)ban.push(`<div class="warn">${ic('alert')} Data sudah ${age} hari. Mohon update di kantor.</div>`);
   if(se){const left=Math.floor((new Date(se.berlakuSd)-Date.now())/864e5);if(left<=5)ban.push(`<div class="warn">Akses offline berakhir ${esc(fmtD(se.berlakuSd))}. Buka GERCEP saat ada internet agar diperpanjang otomatis.</div>`)}
   S._ban=ban;renderBanner();
   $('acct').innerHTML=se?`<table class="kv">
@@ -1132,7 +1143,7 @@ function refreshAll(){
     ?'<b>Admin:</b> pilih file DIL <b>Excel (.xlsx)</b> atau CSV/TXT (sheet pertama, wajib ada kolom IDPEL, KOORDINAT_X, KOORDINAT_Y), lalu klik <b>Terbitkan ke petugas</b>. HP petugas mengunduh data baru secara otomatis saat online.'
     :'Data diperbarui <b>otomatis</b> setiap kali GERCEP dibuka dengan internet. Jika perlu, bisa juga memilih file paket <b>.gercep</b> secara manual.';
   $('btnPull').style.display=se&&se.paket?'':'none';
-  $('btnPull').textContent=se&&se.paket&&S.pkgVer!==se.paket.ver?`⬇ Unduh data terbaru (${fmtDate(se.paket.date)})`:'⬇ Unduh ulang data dari server';
+  $('btnPull').innerHTML=ic('down')+' '+esc(se&&se.paket&&S.pkgVer!==se.paket.ver?`Unduh data terbaru (${fmtDate(se.paket.date)})`:'Unduh ulang data dari server');
   $('dateWrap').style.display=admin?'':'none';
   $('dlWrap').style.display=admin&&S.blob?'':'none';
   if(admin)$('fileIn').setAttribute('accept','.gercep,.xlsx,.csv,.txt,.tsv');else $('fileIn').removeAttribute('accept');
@@ -1145,7 +1156,7 @@ function refreshAll(){
     <tr><td>Tikor kosong</td><td>${fmtN(st.none||0)}</td></tr>
     <tr><td>Tikor di luar wilayah</td><td>${fmtN(st.out||0)}</td></tr>
     <tr><td>Ukuran paket</td><td>${S.blob?(S.blob.size/1048576).toFixed(1).replace('.',',')+' MB':'-'}</td></tr>
-    <tr><td>Data di server</td><td>${se&&se.paket?esc(fmtDate(se.paket.date))+(S.pkgVer===se.paket.ver?' ✔ sama':' · <span style="color:var(--warn)">lebih baru</span>'):'-'}</td></tr></table>`
+    <tr><td>Data di server</td><td>${se&&se.paket?esc(fmtDate(se.paket.date))+(S.pkgVer===se.paket.ver?' '+ic('check')+' sama':' · <span style="color:var(--warn)">lebih baru</span>'):'-'}</td></tr></table>`
     :'<p class="muted small">Belum ada data pelanggan di HP ini.</p>';
   runSearch();renderList();if(S.nearCenter)runNear();
 }
